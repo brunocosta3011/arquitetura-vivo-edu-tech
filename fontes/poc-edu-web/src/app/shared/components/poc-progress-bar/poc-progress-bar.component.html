@@ -1,0 +1,14 @@
+<div
+  class="poc-progress-bar"
+  role="progressbar"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-valuenow]="progressValue"
+  aria-valuemin="0"
+  aria-valuemax="100"
+>
+  <span>{{ label }}</span>
+  <div class="poc-progress-bar__track" aria-hidden="true">
+    <div class="poc-progress-bar__fill" [style.width.%]="progressValue"></div>
+  </div>
+  <strong>{{ progressValue }}%</strong>
+</div>

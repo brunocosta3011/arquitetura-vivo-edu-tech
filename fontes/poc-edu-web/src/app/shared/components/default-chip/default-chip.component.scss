@@ -1,0 +1,24 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--poc-border-strong);
+  border-radius: 999px;
+  background: var(--poc-surface);
+  color: var(--poc-text-muted);
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chip--info {
+  border-color: var(--poc-primary-strong);
+  color: var(--poc-primary-strong);
+}
+
+.chip--danger {
+  border-color: var(--poc-danger);
+  color: var(--poc-danger);
+}

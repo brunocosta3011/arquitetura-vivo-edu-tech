@@ -1,0 +1,88 @@
+:host {
+  display: contents;
+}
+
+.menu-lateral__backdrop {
+  display: none;
+}
+
+.menu-lateral {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 18px 14px;
+  background: transparent;
+}
+
+.menu-lateral__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 16px;
+  border-bottom: 1px solid var(--poc-border-soft);
+  color: var(--poc-text-strong);
+  letter-spacing: 0.14em;
+}
+
+.menu-lateral__selo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--poc-text-strong);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.menu-lateral__cabecalho button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--poc-text-muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-lateral__nav {
+  display: grid;
+  gap: 4px;
+  padding-top: 14px;
+}
+
+.menu-lateral__nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--poc-text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-lateral__nav button:hover,
+.menu-lateral__item--ativo {
+  background: var(--poc-surface-soft);
+  color: var(--poc-primary-strong);
+}
+
+.menu-lateral__nav mat-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+  line-height: 22px;
+  overflow: visible;
+}

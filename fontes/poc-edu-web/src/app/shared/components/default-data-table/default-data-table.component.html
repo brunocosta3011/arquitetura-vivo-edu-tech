@@ -1,0 +1,180 @@
+<section class="table-section">
+  @if (showHeader) {
+    <button class="table-section__header" type="button" (click)="alternarColapso()">
+      <span>{{ title }}</span>
+      @if (collapsible) {
+        <mat-icon class="table-section__chevron material-symbols-outlined">
+          {{ collapsed ? 'expand_more' : 'expand_less' }}
+        </mat-icon>
+      }
+    </button>
+  }
+
+  @if (!collapsed) {
+    <div class="table-section__body">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              @for (column of columns; track column.key) {
+                <th>{{ column.label }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @if (pagedRows.length === 0) {
+              <tr>
+                <td class="estado-vazio" [attr.colspan]="columns.length">
+                  <app-poc-state
+                    [state]="tableState"
+                    [title]="tableStateTitle"
+                    [message]="tableStateDescription"
+                    [icon]="tableStateIcon"
+                  />
+                </td>
+              </tr>
+            } @else {
+              @for (row of pagedRows; track $index) {
+                <tr [ngClass]="getRowClass(row)">
+                  @for (column of columns; track column.key) {
+                    <td [class.data-table__cell--action]="column.type === 'action' || column.type === 'actions'">
+                      @if (column.type === 'action') {
+                        <app-poc-button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          [icon]="column.actionIcon || 'visibility'"
+                          [iconOnly]="true"
+                          [ariaLabel]="column.actionLabel || column.label"
+                          [title]="column.actionLabel || column.label"
+                          (buttonClick)="dispararAcao(column, row)"
+                        />
+                      } @else if (column.type === 'actions') {
+                        <div class="data-table__actions-group">
+                          @for (action of asActions(row[column.key]); track action.icon + action.label + $index) {
+                            <span [attr.title]="action.tooltip || action.label">
+                              <app-poc-button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                [icon]="action.icon"
+                                [iconOnly]="true"
+                                [ariaLabel]="action.label"
+                                [title]="action.tooltip || action.label"
+                                [disabled]="action.disabled ?? false"
+                                (buttonClick)="dispararAcaoMultipla(column, row, action)"
+                              />
+                            </span>
+                          }
+                        </div>
+                      } @else if (column.type === 'text-actions') {
+                        <div class="data-table__text-actions">
+                          <span>{{ formatCell(row[column.key]) }}</span>
+                          <div class="data-table__actions-group">
+                            @for (
+                              action of asActions(row[column.actionsKey || column.key + 'Actions']);
+                              track action.icon + action.label + $index
+                            ) {
+                              <span [attr.title]="action.tooltip || action.label">
+                                <app-poc-button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  [icon]="action.icon"
+                                  [iconOnly]="true"
+                                  [ariaLabel]="action.label"
+                                  [title]="action.tooltip || action.label"
+                                  [disabled]="action.disabled ?? false"
+                                  (buttonClick)="dispararAcaoMultipla(column, row, action)"
+                                />
+                              </span>
+                            }
+                          </div>
+                        </div>
+                      } @else if (column.type === 'chips') {
+                        <div class="data-table__chips">
+                          @for (chip of asChipValues(row[column.key]); track chip) {
+                            <app-default-chip [label]="chip" />
+                          }
+                          @if (asChipValues(row[column.key]).length === 0) {
+                            <span>-</span>
+                          }
+                        </div>
+                      } @else if (column.type === 'risk') {
+                        <span
+                          class="risco-tooltip"
+                          [ngClass]="getRiskClass(row[column.key])"
+                          [attr.data-risco]="getRiskLabel(row[column.key])"
+                        >
+                          <span class="badge-risco" [ngClass]="getRiskClass(row[column.key])">
+                            {{ formatCell(row[column.key]) }}
+                          </span>
+                        </span>
+                      } @else if (column.type === 'select') {
+                        @if (asSelectCell(row[column.key]); as selectCell) {
+                          <select
+                            class="data-table__select"
+                            [attr.aria-label]="selectCell.ariaLabel || column.label"
+                            [value]="selectCell.value"
+                            [disabled]="selectCell.disabled"
+                            (change)="dispararSelect(column, row, ($any($event.target)).value)"
+                          >
+                            @for (option of selectCell.options; track option.value) {
+                              <option [value]="option.value">{{ option.label }}</option>
+                            }
+                          </select>
+                        } @else {
+                          {{ formatCell(row[column.key]) }}
+                        }
+                      } @else {
+                        {{ formatCell(row[column.key]) }}
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <label class="table-footer__page-size">
+          <span>Linhas por página:</span>
+          <select [value]="pageSize" (change)="alterarTamanhoPagina(($any($event.target)).value)">
+            @for (size of pageSizeOptions; track size) {
+              <option [value]="size">{{ size }}</option>
+            }
+          </select>
+        </label>
+
+        <span class="table-footer__range">{{ rangeStart }}-{{ rangeEnd }} de {{ rows.length }}</span>
+
+        <div class="table-footer__actions">
+          <app-poc-button
+            type="button"
+            variant="ghost"
+            size="sm"
+            icon="chevron_left"
+            [iconOnly]="true"
+            ariaLabel="Pagina anterior"
+            title="Pagina anterior"
+            (buttonClick)="paginaAnterior()"
+            [disabled]="currentPage <= 1"
+          />
+          <app-poc-button
+            type="button"
+            variant="ghost"
+            size="sm"
+            icon="chevron_right"
+            [iconOnly]="true"
+            ariaLabel="Proxima pagina"
+            title="Proxima pagina"
+            (buttonClick)="proximaPagina()"
+            [disabled]="currentPage >= totalPages"
+          />
+        </div>
+      </div>
+    </div>
+  }
+</section>

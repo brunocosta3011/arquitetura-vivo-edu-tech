@@ -1,0 +1,40 @@
+<div class="default-date-range-calendar-header">
+  <div class="default-date-range-calendar-header__hero">
+    <div class="default-date-range-calendar-header__year">{{ headlineYear }}</div>
+    <div class="default-date-range-calendar-header__headline">{{ headlineDate }}</div>
+  </div>
+
+  <div class="default-date-range-calendar-header__period-row">
+    <button
+      type="button"
+      class="default-date-range-calendar-header__nav"
+      aria-label="Mês anterior"
+      (click)="previousClicked()"
+    >
+      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+        <path
+          d="M14.7 6.3a1 1 0 0 1 0 1.4L10.41 12l4.3 4.3a1 1 0 1 1-1.42 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.41 0Z"
+          fill="currentColor"
+        />
+      </svg>
+    </button>
+
+    <div class="default-date-range-calendar-header__period">
+      {{ periodLabel }}
+    </div>
+
+    <button
+      type="button"
+      class="default-date-range-calendar-header__nav"
+      aria-label="Próximo mês"
+      (click)="nextClicked()"
+    >
+      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+        <path
+          d="M9.3 17.7a1 1 0 0 1 0-1.4L13.59 12 9.3 7.7a1 1 0 1 1 1.4-1.4l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4 0Z"
+          fill="currentColor"
+        />
+      </svg>
+    </button>
+  </div>
+</div>

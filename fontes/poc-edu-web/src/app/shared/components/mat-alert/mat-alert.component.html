@@ -1,0 +1,43 @@
+<div [class]="hostClasses.join(' ')">
+  @if (showLeadingIcon) {
+    <span class="mat-alert__icon mat-alert__icon--leading" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path
+          d="M12 11.5a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm0 2.25c-4.38 0-7.5 2.26-7.5 5.38 0 .48.39.87.88.87h13.24a.88.88 0 0 0 .88-.87c0-3.12-3.12-5.38-7.5-5.38Z"
+        />
+      </svg>
+    </span>
+  }
+
+  <div class="mat-alert__content">
+    <span class="mat-alert__message">{{ message }}</span>
+  </div>
+
+  @if (dismissible) {
+    <button
+      class="mat-alert__close"
+      type="button"
+      aria-label="Fechar alerta"
+      (click)="emitClosed()"
+    >
+      <span class="mat-alert__close-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path
+            d="M7.75 7.75 16.25 16.25"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.4"
+          />
+          <path
+            d="M16.25 7.75 7.75 16.25"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.4"
+          />
+        </svg>
+      </span>
+    </button>
+  }
+</div>

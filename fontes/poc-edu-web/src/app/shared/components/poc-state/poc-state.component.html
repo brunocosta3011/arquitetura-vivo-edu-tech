@@ -1,0 +1,42 @@
+@if (state === 'success') {
+  <ng-content></ng-content>
+} @else {
+  <section
+    class="poc-state"
+    [ngClass]="'poc-state--' + state"
+    [attr.role]="stateRole"
+  >
+    @if (resolvedIcon) {
+      <mat-icon class="material-symbols-outlined poc-state__icon" aria-hidden="true">
+        {{ resolvedIcon }}
+      </mat-icon>
+    }
+
+    <div class="poc-state__text">
+      <strong>{{ resolvedTitle }}</strong>
+
+      @if (message) {
+        <p>{{ message }}</p>
+      }
+    </div>
+
+    @if (state === 'loading' && progress !== null) {
+      <app-poc-progress-bar
+        class="poc-state__progress"
+        [label]="progressLabel"
+        [progress]="progress"
+      />
+    }
+
+    @if (actionLabel) {
+      <app-poc-button
+        type="button"
+        variant="secondary"
+        size="sm"
+        (buttonClick)="emitirAcao()"
+      >
+        {{ actionLabel }}
+      </app-poc-button>
+    }
+  </section>
+}

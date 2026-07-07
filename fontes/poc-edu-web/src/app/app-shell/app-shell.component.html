@@ -1,0 +1,41 @@
+<div class="poc-layout-container" [class.poc-mobile]="isMobile">
+  
+  <!-- Sidenav -->
+  <mat-sidenav-container class="poc-sidenav-container" autosize>
+    
+    <mat-sidenav #sidenav class="poc-sidenav" 
+                 [mode]="isMobile ? 'over' : 'side'" 
+                 [opened]="!isMobile">
+      
+      <div class="poc-sidebar-header">
+        <div class="branding">
+          <img src="assets/vivo-logo.svg" alt="Vivo Logo" class="logo" onerror="this.style.display='none'">
+          <span class="brand-text">Vivo Tech Academy</span>
+        </div>
+        <button mat-icon-button *ngIf="isMobile" (click)="sidenav.close()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <app-poc-side-menu></app-poc-side-menu>
+      
+    </mat-sidenav>
+
+    <!-- Main Content -->
+    <mat-sidenav-content class="poc-sidenav-content">
+      
+      <app-header>
+        <button mat-icon-button class="poc-menu-toggle" (click)="sidenav.toggle()" *ngIf="isMobile">
+          <mat-icon>menu</mat-icon>
+        </button>
+      </app-header>
+      
+      <main class="poc-page-content">
+        <router-outlet></router-outlet>
+      </main>
+
+    </mat-sidenav-content>
+    
+  </mat-sidenav-container>
+  
+</div>

@@ -1,0 +1,86 @@
+.default-date-range {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid var(--poc-border-strong);
+}
+
+.default-date-range__trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 58px 0 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.default-date-range__text {
+  color: var(--poc-text);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.default-date-range__icon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--poc-text);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.default-date-range__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.default-date-range__clear {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--poc-text-soft);
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.default-date-range__clear:hover {
+  color: var(--poc-text);
+}
+
+.default-date-range__hidden-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.default-date-range--disabled {
+  border-bottom-color: var(--poc-border-strong);
+}
+
+.default-date-range--disabled .default-date-range__trigger {
+  cursor: default;
+}
+
+.default-date-range--disabled .default-date-range__text,
+.default-date-range--disabled .default-date-range__icon {
+  color: var(--poc-text-soft);
+}

@@ -1,0 +1,70 @@
+// Cores base extraidas da POC e organizadas
+$poc-primary: #0072BC;
+$poc-primary-dark: #005a96;
+$poc-secondary: #FF7A00;
+$poc-success: #198038;
+$poc-warning: #f1c21b;
+$poc-danger: #e02424;
+
+// Mapeamento de design tokens customizados para compatibilidade com o layout
+$poc-light-tokens: (
+  page-bg: #f4f6f9,
+  shell-bg: #edf2f7,
+  topbar-bg: #0072BC, // Topbar azul como identidade corporativa
+  surface: #ffffff,
+  surface-alt: #f8fafc,
+  surface-soft: #eef5ff,
+  surface-muted: #dfe8f8,
+  border: #e2e8f0,
+  border-soft: #e5e7eb,
+  border-strong: #d1d5db,
+  text: #404041,
+  text-strong: #111827,
+  text-muted: #666667,
+  text-soft: #9aa4b2,
+  primary: $poc-primary,
+  primary-strong: $poc-primary-dark,
+  primary-contrast: #ffffff,
+  action-primary: $poc-primary,
+  action-primary-strong: $poc-primary-dark,
+  action-primary-contrast: #ffffff,
+  danger: $poc-danger,
+  danger-bg: #fef2f2,
+  danger-border: #fecaca,
+  success: $poc-success,
+  success-bg: #f0fdf4,
+  success-border: #bbf7d0,
+  warning: $poc-warning,
+  warning-bg: #fff8e1,
+  highlight-bg: #fff1a6,
+  highlight-text: #3a2d00,
+  shadow-soft: (0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03)),
+  shadow-shell: (0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)),
+  radius: 8px
+);
+
+@mixin emit-poc-tokens($tokens) {
+  @each $name, $value in $tokens {
+    --poc-#{$name}: #{$value};
+  }
+}
+
+:root {
+  @include emit-poc-tokens($poc-light-tokens);
+  
+  // Retrocompatibilidade para variaveis antigas q a POC ja usava
+  --color-primary: #{$poc-primary};
+  --color-primary-dark: #{$poc-primary-dark};
+  --color-secondary: #{$poc-secondary};
+  --color-success: #{$poc-success};
+  --color-warning: #{$poc-warning};
+  --color-danger: #{$poc-danger};
+  --color-background: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #404041;
+  --color-text-muted: #666667;
+  --radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}

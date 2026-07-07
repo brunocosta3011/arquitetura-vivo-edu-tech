@@ -1,0 +1,44 @@
+<label
+  class="default-autocomplete"
+  [class.default-autocomplete--disabled]="isDisabled"
+  [class.default-autocomplete--open]="isOpen"
+>
+  <input
+    class="default-autocomplete__native"
+    type="text"
+    [value]="value"
+    [placeholder]="placeholder"
+    [disabled]="isDisabled"
+    [attr.aria-label]="ariaLabel || placeholder"
+    autocomplete="off"
+    (input)="handleInput($event)"
+    (focus)="handleFocus()"
+    (blur)="handleBlur()"
+  />
+
+  @if (value && !isDisabled) {
+    <button class="default-autocomplete__clear" type="button" aria-label="Limpar campo" (mousedown)="limparValor()">
+      &times;
+    </button>
+  }
+
+  <span class="default-autocomplete__arrow" aria-hidden="true"></span>
+
+  @if (isOpen && !isDisabled) {
+    <div class="default-autocomplete__panel">
+      @if (filteredOptions.length > 0) {
+        @for (option of filteredOptions; track option.value) {
+          <button
+            class="default-autocomplete__option"
+            type="button"
+            (mousedown)="selectOption(option)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      } @else {
+        <div class="default-autocomplete__empty">{{ emptyStateText }}</div>
+      }
+    </div>
+  }
+</label>

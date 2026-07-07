@@ -1,0 +1,290 @@
+.mat-alert {
+  position: relative;
+  --mat-alert-bg: var(--poc-success);
+  --mat-alert-text: var(--poc-primary-contrast);
+  --mat-alert-border: var(--poc-success);
+  --mat-alert-accent-soft: rgba(255, 255, 255, 0.2);
+  --mat-alert-accent-shadow: rgba(17, 24, 39, 0.12);
+  --mat-alert-soft-bg: var(--poc-success-bg);
+  --mat-alert-accent-bottom: var(--mat-alert-accent-soft);
+  --mat-alert-close-foreground: var(--poc-success);
+  --mat-alert-close-bg: rgba(255, 255, 255, 0.95);
+  --mat-alert-close-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 68px;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--mat-alert-text);
+  background: var(--mat-alert-bg);
+  overflow: hidden;
+}
+
+.mat-alert--solid {
+  border-color: transparent;
+  color: var(--poc-primary-contrast);
+  background: var(--mat-alert-bg);
+  --mat-alert-text: var(--poc-primary-contrast);
+  --mat-alert-close-bg: rgba(255, 255, 255, 0.95);
+  --mat-alert-close-foreground: var(--mat-alert-bg);
+  --mat-alert-close-border: transparent;
+}
+
+.mat-alert--outline {
+  background: var(--poc-surface);
+  border-color: var(--mat-alert-border);
+  color: var(--mat-alert-border);
+  --mat-alert-text: var(--mat-alert-border);
+  --mat-alert-accent-soft: color-mix(in srgb, var(--mat-alert-border) 18%, white);
+  --mat-alert-accent-shadow: color-mix(in srgb, var(--mat-alert-border) 18%, white);
+  --mat-alert-accent-bottom: color-mix(in srgb, var(--mat-alert-border) 18%, white);
+  --mat-alert-close-bg: var(--poc-surface);
+  --mat-alert-close-foreground: var(--mat-alert-border);
+  --mat-alert-close-border: color-mix(in srgb, var(--mat-alert-border) 28%, transparent);
+}
+
+.mat-alert--soft {
+  background: var(--mat-alert-soft-bg);
+  border-color: transparent;
+  color: var(--mat-alert-border);
+  --mat-alert-text: var(--mat-alert-border);
+  --mat-alert-accent-soft: var(--mat-alert-border);
+  --mat-alert-accent-shadow: var(--mat-alert-border);
+  --mat-alert-accent-bottom: var(--mat-alert-border);
+  --mat-alert-close-bg: var(--poc-surface);
+  --mat-alert-close-foreground: var(--mat-alert-border);
+  --mat-alert-close-border: transparent;
+}
+
+.mat-alert--outline.mat-alert--success {
+  --mat-alert-accent-soft: var(--poc-success-bg);
+  --mat-alert-accent-shadow: var(--poc-success-bg);
+  --mat-alert-accent-bottom: var(--poc-success-bg);
+}
+
+.mat-alert--sm {
+  min-height: 52px;
+  padding: 0.7rem 1rem;
+}
+
+.mat-alert--md {
+  min-height: 68px;
+  padding: 0.95rem 1.2rem;
+}
+
+.mat-alert--lg {
+  min-height: 76px;
+  padding: 1.15rem 1.4rem;
+}
+
+.mat-alert::before,
+.mat-alert::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.mat-alert--flat::before,
+.mat-alert--flat::after {
+  display: none;
+}
+
+.mat-alert--top-highlight::before {
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 10px;
+  background: var(--mat-alert-accent-soft);
+}
+
+.mat-alert--right-highlight::before {
+  inset: 0 0 0 auto;
+  width: 10px;
+  height: 100%;
+  background: var(--mat-alert-accent-soft);
+}
+
+.mat-alert--bottom-shadow::before {
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 10px;
+  background: var(--mat-alert-accent-bottom);
+}
+
+.mat-alert--left-highlight::before {
+  inset: 0 auto 0 0;
+  width: 10px;
+  height: 100%;
+  background: var(--mat-alert-accent-soft);
+}
+
+.mat-alert--success {
+  --mat-alert-bg: var(--poc-success);
+  --mat-alert-border: var(--poc-success);
+  --mat-alert-soft-bg: var(--poc-success-bg);
+  --mat-alert-accent-soft: rgba(255, 255, 255, 0.22);
+  --mat-alert-accent-shadow: rgba(21, 128, 61, 0.28);
+  --mat-alert-accent-bottom: rgba(255, 255, 255, 0.22);
+  --mat-alert-close-foreground: var(--poc-success);
+}
+
+.mat-alert--info {
+  --mat-alert-bg: var(--poc-primary);
+  --mat-alert-border: var(--poc-primary);
+  --mat-alert-soft-bg: var(--poc-surface-soft);
+  --mat-alert-accent-soft: rgba(255, 255, 255, 0.2);
+  --mat-alert-accent-shadow: rgba(29, 78, 216, 0.28);
+  --mat-alert-accent-bottom: rgba(255, 255, 255, 0.2);
+  --mat-alert-close-foreground: var(--poc-primary);
+}
+
+.mat-alert--warning {
+  --mat-alert-bg: var(--poc-warning);
+  --mat-alert-border: var(--poc-warning);
+  --mat-alert-soft-bg: var(--poc-warning-bg);
+  --mat-alert-accent-soft: rgba(255, 255, 255, 0.22);
+  --mat-alert-accent-shadow: rgba(180, 83, 9, 0.28);
+  --mat-alert-accent-bottom: rgba(255, 255, 255, 0.22);
+  --mat-alert-close-foreground: var(--poc-warning);
+}
+
+.mat-alert--error {
+  --mat-alert-bg: var(--poc-danger);
+  --mat-alert-border: var(--poc-danger);
+  --mat-alert-soft-bg: var(--poc-danger-bg);
+  --mat-alert-accent-soft: rgba(255, 255, 255, 0.22);
+  --mat-alert-accent-shadow: rgba(185, 28, 28, 0.28);
+  --mat-alert-accent-bottom: rgba(255, 255, 255, 0.22);
+  --mat-alert-close-foreground: var(--poc-danger);
+}
+
+:host-context(.theme-dark) .mat-alert--outline {
+  background: var(--poc-surface);
+  --mat-alert-accent-soft: color-mix(in srgb, var(--mat-alert-border) 26%, transparent);
+  --mat-alert-accent-shadow: color-mix(in srgb, var(--mat-alert-border) 26%, transparent);
+  --mat-alert-accent-bottom: color-mix(in srgb, var(--mat-alert-border) 26%, transparent);
+  --mat-alert-close-bg: var(--poc-surface);
+}
+
+:host-context(.theme-dark) .mat-alert--soft {
+  --mat-alert-close-bg: var(--poc-surface);
+}
+
+:host-context(.theme-dark) .mat-alert--success {
+  --mat-alert-border: var(--poc-success);
+  --mat-alert-soft-bg: var(--poc-success-bg);
+  --mat-alert-close-foreground: var(--poc-success);
+}
+
+:host-context(.theme-dark) .mat-alert--info {
+  --mat-alert-border: var(--poc-primary-strong);
+  --mat-alert-soft-bg: var(--poc-surface-soft);
+  --mat-alert-close-foreground: var(--poc-primary-strong);
+}
+
+:host-context(.theme-dark) .mat-alert--warning {
+  --mat-alert-border: var(--poc-warning);
+  --mat-alert-soft-bg: var(--poc-warning-bg);
+  --mat-alert-close-foreground: var(--poc-warning);
+}
+
+:host-context(.theme-dark) .mat-alert--error {
+  --mat-alert-border: var(--poc-danger);
+  --mat-alert-soft-bg: var(--poc-danger-bg);
+  --mat-alert-close-foreground: var(--poc-danger);
+}
+
+.mat-alert__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.mat-alert__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.mat-alert__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.mat-alert__message {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.mat-alert--sm .mat-alert__message {
+  font-size: 0.95rem;
+}
+
+.mat-alert--lg .mat-alert__message {
+  font-size: 1.08rem;
+}
+
+.mat-alert__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--poc-primary-contrast);
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.mat-alert__close-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--mat-alert-close-bg);
+  color: var(--mat-alert-close-foreground);
+  border: 1px solid var(--mat-alert-close-border);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.mat-alert__close-circle svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.mat-alert__close:hover .mat-alert__close-circle {
+  transform: scale(1.04);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+.mat-alert__close:active {
+  transform: translateY(1px);
+}
+
+.mat-alert__close:active .mat-alert__close-circle {
+  transform: scale(0.92);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+  background: color-mix(in srgb, var(--mat-alert-close-bg) 92%, var(--poc-surface-alt));
+}

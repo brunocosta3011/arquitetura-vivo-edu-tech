@@ -1,0 +1,49 @@
+@use '@angular/material' as mat;
+@use 'poc-colors';
+
+// Configuração do Angular Material 19 (M3)
+@include mat.core();
+
+$poc-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette, // Usamos paletas baseadas mas com os custom tokens fazendo o peso
+    tertiary: mat.$blue-palette,
+  ),
+  typography: (
+    plain-family: 'Inter',
+    brand-family: 'Outfit',
+    bold-weight: 700,
+    medium-weight: 500,
+    regular-weight: 400
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+// Aplicação global
+html {
+  @include mat.all-component-themes($poc-theme);
+  
+  // Sobrescrevendo variáveis M3 principais pelas cores da POC corporativa
+  --sys-primary: var(--poc-primary);
+  --sys-on-primary: var(--poc-primary-contrast);
+  --sys-primary-container: #d9e9f6;
+  --sys-on-primary-container: #001a33;
+  
+  --sys-secondary: var(--poc-secondary);
+  --sys-on-secondary: #ffffff;
+  --sys-secondary-container: #ffe8d1;
+  --sys-on-secondary-container: #331800;
+  
+  --sys-error: var(--poc-danger);
+  --sys-on-error: #ffffff;
+  --sys-error-container: var(--poc-danger-bg);
+  --sys-on-error-container: #3a0000;
+  
+  --sys-background: var(--poc-page-bg);
+  --sys-on-background: var(--poc-text);
+  --sys-surface: var(--poc-surface);
+  --sys-on-surface: var(--poc-text);
+}

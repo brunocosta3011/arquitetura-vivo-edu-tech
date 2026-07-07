@@ -1,0 +1,47 @@
+.default-select {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid var(--poc-border-strong);
+  background: transparent;
+}
+
+.default-select__native {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 40px 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--poc-text);
+  font-size: 17px;
+  font-weight: 400;
+  appearance: none;
+}
+
+.default-select__native:focus {
+  border: 0;
+  outline: 0;
+}
+
+.default-select__arrow {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid var(--poc-text-muted);
+  transform: translateY(-30%);
+  pointer-events: none;
+}
+
+.default-select--disabled {
+  border-bottom-color: var(--poc-border-strong);
+}
+
+.default-select--disabled .default-select__native {
+  color: var(--poc-text-soft);
+}

@@ -1,0 +1,66 @@
+.poc-layout-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--poc-shell-bg);
+}
+
+.poc-sidenav-container {
+  height: 100%;
+  background-color: transparent;
+}
+
+.poc-sidenav {
+  width: 260px;
+  background-color: var(--poc-surface);
+  border-right: 1px solid var(--poc-border);
+  box-shadow: var(--poc-shadow-soft);
+  z-index: 100;
+  transition: width 0.3s ease;
+}
+
+.poc-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 64px;
+  border-bottom: 1px solid var(--poc-border-soft);
+
+  .branding {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .brand-text {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--poc-text-strong);
+      letter-spacing: -0.02em;
+    }
+
+    .logo {
+      height: 32px;
+    }
+  }
+}
+
+.poc-sidenav-content {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--poc-shell-bg);
+}
+
+.poc-page-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+// Adjust header button if mobile
+::ng-deep .poc-menu-toggle {
+  margin-right: 16px;
+  color: var(--poc-text);
+}

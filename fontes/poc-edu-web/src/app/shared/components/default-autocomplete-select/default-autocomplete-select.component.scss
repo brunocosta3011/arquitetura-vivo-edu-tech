@@ -1,0 +1,104 @@
+.default-autocomplete {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid var(--poc-border-strong);
+  background: transparent;
+}
+
+.default-autocomplete__native {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 54px 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--poc-text);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.default-autocomplete__native::placeholder {
+  color: var(--poc-text-muted);
+}
+
+.default-autocomplete__native:focus {
+  border: 0;
+  outline: 0;
+}
+
+.default-autocomplete__clear {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--poc-text-soft);
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.default-autocomplete__arrow {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid var(--poc-text-muted);
+  transform: translateY(-30%);
+  pointer-events: none;
+}
+
+.default-autocomplete__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--poc-border);
+  border-radius: 8px;
+  background: var(--poc-surface);
+  box-shadow: var(--poc-shadow-soft);
+}
+
+.default-autocomplete__option,
+.default-autocomplete__empty {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  color: var(--poc-text);
+  font-size: 14px;
+}
+
+.default-autocomplete__option {
+  border: 0;
+  background: transparent;
+}
+
+.default-autocomplete__option:hover {
+  background: var(--poc-surface-soft);
+}
+
+.default-autocomplete__empty {
+  color: var(--poc-text-muted);
+}
+
+.default-autocomplete--disabled {
+  border-bottom-color: var(--poc-border-strong);
+}
+
+.default-autocomplete--disabled .default-autocomplete__native {
+  color: var(--poc-text-soft);
+}

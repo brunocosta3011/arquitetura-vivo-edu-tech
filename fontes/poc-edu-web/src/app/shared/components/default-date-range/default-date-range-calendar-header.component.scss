@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.default-date-range-calendar-header__hero {
+  padding: 24px 28px 20px;
+  background: var(--poc-primary-strong);
+  color: var(--poc-primary-contrast);
+}
+
+.default-date-range-calendar-header__year {
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.92;
+}
+
+.default-date-range-calendar-header__headline {
+  margin-top: 6px;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+.default-date-range-calendar-header__period-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px 10px;
+  background: var(--poc-surface);
+}
+
+.default-date-range-calendar-header__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--poc-text);
+}
+
+.default-date-range-calendar-header__nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+.default-date-range-calendar-header__period {
+  text-align: center;
+  color: var(--poc-text-strong);
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}

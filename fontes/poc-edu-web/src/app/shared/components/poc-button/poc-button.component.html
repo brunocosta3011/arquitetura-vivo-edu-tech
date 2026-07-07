@@ -1,0 +1,23 @@
+<button
+  class="poc-button"
+  [class.poc-button--primary]="variant === 'primary'"
+  [class.poc-button--ghost]="variant === 'ghost'"
+  [class.poc-button--danger]="variant === 'danger'"
+  [class.poc-button--sm]="size === 'sm'"
+  [class.poc-button--icon-only]="iconOnly"
+  [attr.type]="type"
+  [attr.aria-label]="resolvedAriaLabel"
+  [attr.title]="title || null"
+  [disabled]="isDisabled"
+  (click)="buttonClick.emit($event)"
+>
+  @if (icon) {
+    <mat-icon class="material-symbols-outlined" aria-hidden="true">{{ icon }}</mat-icon>
+  }
+
+  @if (loading) {
+    <span>Carregando...</span>
+  } @else if (!iconOnly) {
+    <ng-content></ng-content>
+  }
+</button>

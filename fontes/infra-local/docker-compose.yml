@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: poc-edu-postgres
+    environment:
+      POSTGRES_USER: poc
+      POSTGRES_PASSWORD: poc
+      POSTGRES_DB: poc_edu
+    ports:
+      - "5433:5432"
+    volumes:
+      - poc_edu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U poc -d poc_edu"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  poc_edu_pgdata:

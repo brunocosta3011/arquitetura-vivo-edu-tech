@@ -1,0 +1,67 @@
+.topo-aplicacao {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px 0;
+}
+
+.topo-aplicacao__menu-bloco {
+  width: 84px;
+  height: 84px;
+  margin-left: -24px;
+  border-bottom-right-radius: 24px;
+  background: var(--poc-action-primary);
+  display: grid;
+  place-items: center;
+}
+
+.topo-aplicacao__menu {
+  border: none;
+  background: transparent;
+  color: var(--poc-action-primary-contrast);
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.topo-aplicacao__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--poc-text-strong);
+}
+
+.topo-aplicacao__selo {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid var(--poc-text-strong);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.topo-aplicacao__marca {
+  font-size: 2.05rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 780px) {
+  .topo-aplicacao {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .topo-aplicacao__menu-bloco {
+    width: 72px;
+    height: 72px;
+    margin-left: -16px;
+  }
+
+  .topo-aplicacao__marca {
+    font-size: 1.55rem;
+    letter-spacing: 0.08em;
+  }
+}

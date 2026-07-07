@@ -1,0 +1,11 @@
+<div class="layout-pagina" [class.layout-pagina-detalhe]="variant === 'detail'">
+  <div class="faixa-superior">{{ topbarTitle }}</div>
+
+  <div class="app-shell">
+    <app-poc-side-menu #pocMenu="pocSideMenu" />
+
+    <app-poc-page-header [menu]="pocMenu" />
+
+    <ng-content></ng-content>
+  </div>
+</div>

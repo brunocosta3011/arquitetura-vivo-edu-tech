@@ -1,0 +1,326 @@
+.table-section {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--poc-surface);
+  box-shadow: var(--poc-shadow-soft);
+}
+
+.table-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 22px 28px;
+  border: 0;
+  background: var(--poc-surface-muted);
+  color: var(--poc-text);
+  font-size: 1.75rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.table-section__chevron {
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+  line-height: 28px;
+  transition: transform 160ms ease;
+}
+
+.table-section__body {
+  background: var(--poc-surface);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--poc-border-soft);
+  color: var(--poc-text);
+  font-size: 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table__row--selected > td {
+  background: #dfe8f8;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #274cc8 14%, transparent);
+}
+
+.data-table__row--selected > td:first-child {
+  box-shadow:
+    inset 3px 0 0 #274cc8,
+    inset 0 1px 0 color-mix(in srgb, #274cc8 14%, transparent);
+}
+
+:host-context(.theme-dark) .data-table__row--selected > td {
+  background: color-mix(in srgb, #f59e0b 20%, var(--poc-surface) 80%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fbbf24 24%, transparent);
+}
+
+:host-context(.theme-dark) .data-table__row--selected > td:first-child {
+  box-shadow:
+    inset 3px 0 0 #fbbf24,
+    inset 0 1px 0 color-mix(in srgb, #fbbf24 24%, transparent);
+}
+
+.data-table__cell--action {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.data-table__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-risco {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-risco.risco-alto {
+  background: var(--poc-danger-bg);
+  color: var(--poc-danger);
+}
+
+.badge-risco.risco-medio {
+  background: var(--poc-surface-soft);
+  color: var(--poc-primary-strong);
+}
+
+.badge-risco.risco-baixo {
+  background: var(--poc-success-bg);
+  color: var(--poc-success);
+}
+
+.risco-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.risco-tooltip::after {
+  content: attr(data-risco);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  min-width: 96px;
+  padding: 6px 10px;
+  border: 1px solid var(--poc-border-strong);
+  border-radius: 6px;
+  background: var(--poc-surface);
+  box-shadow: var(--poc-shadow-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.risco-tooltip::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  z-index: 21;
+  width: 8px;
+  height: 8px;
+  background: var(--poc-surface);
+  border-right: 1px solid var(--poc-border-strong);
+  border-bottom: 1px solid var(--poc-border-strong);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px) rotate(45deg);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.risco-tooltip:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.risco-tooltip:hover::before {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(45deg);
+}
+
+.risco-tooltip.risco-alto::after {
+  color: var(--poc-danger);
+}
+
+.risco-tooltip.risco-medio::after {
+  color: var(--poc-primary-strong);
+}
+
+.risco-tooltip.risco-baixo::after {
+  color: var(--poc-success);
+}
+
+.data-table__actions-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.data-table__text-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.data-table__text-actions > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data-table__select {
+  min-width: 84px;
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--poc-border-strong);
+  border-radius: 4px;
+  background: var(--poc-surface-alt);
+  color: var(--poc-text);
+  font-size: 12px;
+}
+
+.data-table__select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.data-table th {
+  color: var(--poc-text-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.estado-vazio {
+  text-align: center;
+}
+
+.table-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--poc-text-soft);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.table-action:hover {
+  background: color-mix(in srgb, var(--poc-primary) 12%, transparent);
+  color: var(--poc-primary-strong);
+}
+
+.table-action:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.table-action:disabled:hover {
+  background: transparent;
+  color: var(--poc-text-soft);
+}
+
+.table-action__icon {
+  font-size: 1.2rem;
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 14px 20px;
+}
+
+.table-footer__page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--poc-text-muted);
+  font-size: 12px;
+}
+
+.table-footer__page-size select {
+  border: 0;
+  border-bottom: 1px solid var(--poc-border-strong);
+  background: transparent;
+  color: var(--poc-text);
+}
+
+.table-footer__range {
+  color: var(--poc-text-muted);
+  font-size: 12px;
+}
+
+.table-footer__actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.table-footer__actions button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--poc-text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.table-footer__actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .table-section__header {
+    padding: 18px 20px;
+    font-size: 1.25rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .data-table th {
+    font-size: 11px;
+  }
+
+  .table-footer {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}

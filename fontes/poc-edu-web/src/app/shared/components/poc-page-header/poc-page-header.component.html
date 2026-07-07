@@ -1,0 +1,18 @@
+<header class="topo-aplicacao">
+  <div class="topo-aplicacao__menu-bloco">
+    <button
+      class="topo-aplicacao__menu"
+      type="button"
+      aria-label="Abrir menu"
+      [attr.aria-expanded]="menu.isOpen"
+      (click)="menu.toggle()"
+    >
+      &#9776;
+    </button>
+  </div>
+
+  <div class="topo-aplicacao__brand">
+    <div class="topo-aplicacao__selo">A</div>
+    <div class="topo-aplicacao__marca">Vivo Tech Academy</div>
+  </div>
+</header>

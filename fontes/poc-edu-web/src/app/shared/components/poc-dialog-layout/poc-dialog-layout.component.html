@@ -1,0 +1,22 @@
+<section class="poc-dialog-layout">
+  <div class="poc-dialog-layout__top">
+    <div>
+      <h2 mat-dialog-title>{{ title }}</h2>
+      @if (subtitle) {
+        <p>{{ subtitle }}</p>
+      }
+    </div>
+
+    @if (showClose) {
+      <app-poc-button type="button" (buttonClick)="closed.emit()">{{ closeLabel }}</app-poc-button>
+    }
+  </div>
+
+  <div class="poc-dialog-layout__divider"></div>
+
+  <mat-dialog-content>
+    <ng-content></ng-content>
+  </mat-dialog-content>
+
+  <ng-content select="[dialog-actions]"></ng-content>
+</section>

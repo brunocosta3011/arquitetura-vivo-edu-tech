@@ -1,0 +1,72 @@
+### Colecao de testes da poc-edu-api (REST Client - VS Code / IntelliJ)
+### Suba o Postgres e a app antes (ver README.md). Base:
+@host = http://localhost:9933
+
+### 1) Catalogo - listar cursos (15 cursos de IA, adaptados do Percipio)
+GET {{host}}/api/cursos
+
+### 1b) Cursos por nivel
+GET {{host}}/api/cursos?nivel=INTERMEDIARIO
+
+### 2) Catalogo - listar usuarios
+GET {{host}}/api/usuarios
+
+### 3) [ADMIN] Criar a "Trilha IA para Devs" com Prompt (5), RAG (9) e Agentes (10)
+POST {{host}}/api/trilhas
+Content-Type: application/json
+
+{
+  "titulo": "Trilha IA para Devs",
+  "objetivo": "Capacitar devs em IA generativa aplicada ao dia a dia",
+  "nivel": "INTERMEDIARIO",
+  "cursoIds": [5, 9, 10]
+}
+
+### 4) [ADMIN] Publicar a trilha 1
+POST {{host}}/api/trilhas/1/publicar
+
+### 5) [ADMIN] Atribuir a trilha 1 a todos do nivel INTERMEDIARIO
+POST {{host}}/api/trilhas/1/atribuir
+Content-Type: application/json
+
+{ "nivel": "INTERMEDIARIO" }
+
+### 6) [COLABORADOR] Trilhas do Bruno (usuario 2)
+GET {{host}}/api/usuarios/2/trilhas
+
+### 7) [COLABORADOR] Marcar o curso RAG (9) como concluido
+POST {{host}}/api/usuarios/2/cursos/9/concluir
+Content-Type: application/json
+
+{ "concluido": true }
+
+### 7b) [COLABORADOR] Conclusoes do Bruno
+GET {{host}}/api/usuarios/2/conclusoes
+
+### 8) [COLABORADOR] Obter o quiz do curso RAG (9) - sem revelar a correta
+GET {{host}}/api/cursos/9/quiz
+
+### 9) [COLABORADOR] Submeter o quiz 1 (acerta 2 de 3 -> ~66,7% -> reforco = true)
+POST {{host}}/api/quiz/1/submeter
+Content-Type: application/json
+
+{
+  "usuarioId": 2,
+  "respostas": [
+    { "perguntaId": 1, "alternativaId": 1 },
+    { "perguntaId": 2, "alternativaId": 4 },
+    { "perguntaId": 3, "alternativaId": 9 }
+  ]
+}
+
+### 10) [COLABORADOR] Resultados do Bruno
+GET {{host}}/api/usuarios/2/resultados
+
+### 11) [RAG] (requer OPENAI_API_KEY) Ingerir conteudo seed e perguntar
+POST {{host}}/api/rag/ingest
+
+###
+POST {{host}}/api/rag/ask
+Content-Type: application/json
+
+{ "question": "O que e RAG e como difere de fine-tuning?" }

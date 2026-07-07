@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.poc-progress-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, max-content) minmax(160px, 1fr) 42px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--poc-primary);
+  font-size: 13px;
+}
+
+.poc-progress-bar span {
+  min-width: 0;
+  color: inherit;
+}
+
+.poc-progress-bar strong {
+  color: var(--poc-primary-strong);
+  font-weight: 600;
+  text-align: right;
+}
+
+.poc-progress-bar__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--poc-surface-muted);
+}
+
+.poc-progress-bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--poc-primary);
+  transition: width 200ms linear;
+}
+
+@media (max-width: 720px) {
+  .poc-progress-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .poc-progress-bar strong {
+    text-align: left;
+  }
+}

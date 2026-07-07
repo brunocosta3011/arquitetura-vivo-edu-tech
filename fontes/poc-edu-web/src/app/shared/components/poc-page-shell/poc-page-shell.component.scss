@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.layout-pagina {
+  min-height: 100vh;
+  background: var(--poc-page-bg);
+}
+
+.layout-pagina-detalhe {
+  background: var(--poc-shell-bg);
+}
+
+.faixa-superior {
+  height: 24px;
+  padding: 4px 12px;
+  background: var(--poc-topbar-bg);
+  color: var(--poc-primary-contrast);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.app-shell {
+  position: relative;
+  max-width: 1280px;
+  min-height: calc(100vh - 24px);
+  margin: 0 auto;
+  background: var(--poc-shell-bg);
+  box-shadow: var(--poc-shadow-shell);
+}

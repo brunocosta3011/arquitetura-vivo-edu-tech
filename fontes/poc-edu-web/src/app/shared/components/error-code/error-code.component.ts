@@ -1,0 +1,18 @@
+import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+
+@Component({
+  selector: 'error-code',
+  templateUrl: './error-code.component.html',
+  styleUrl: './error-code.component.scss',
+  encapsulation: ViewEncapsulation.None,
+  standalone: true,
+  imports: [RouterLink, MatButtonModule, TranslateModule],
+})
+export class ErrorCodeComponent {
+  @Input() code = '';
+  @Input() title = '';
+  @Input() message = '';
+}

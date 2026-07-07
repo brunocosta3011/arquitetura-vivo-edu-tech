@@ -1,0 +1,28 @@
+@if (isOpen) {
+  <button
+    class="menu-lateral__backdrop"
+    type="button"
+    aria-label="Fechar menu"
+    (click)="close()"
+  ></button>
+}
+
+<aside class="menu-lateral" [class.menu-lateral--aberto]="isOpen" aria-label="Menu principal">
+  <div class="menu-lateral__cabecalho" style="display: none;">
+    <!-- Moved branding to shell instead -->
+    <button type="button" aria-label="Fechar menu" (click)="close()">&times;</button>
+  </div>
+
+  <nav class="menu-lateral__nav">
+    @for (item of visibleItems; track item.route) {
+      <button
+        type="button"
+        [class.menu-lateral__item--ativo]="isActive(item)"
+        (click)="navigateTo(item.route)"
+      >
+        <mat-icon class="material-symbols-outlined">{{ item.icon }}</mat-icon>
+        {{ item.label }}
+      </button>
+    }
+  </nav>
+</aside>

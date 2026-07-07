@@ -1,0 +1,12 @@
+<label class="default-textarea" [class.default-textarea--disabled]="isDisabled">
+  <textarea
+    class="default-textarea__native"
+    [value]="value"
+    [rows]="rows"
+    [placeholder]="placeholder"
+    [disabled]="isDisabled"
+    [attr.aria-label]="ariaLabel || placeholder"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  ></textarea>
+</label>

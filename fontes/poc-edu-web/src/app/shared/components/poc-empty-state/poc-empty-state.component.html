@@ -1,0 +1,11 @@
+<div class="poc-empty-state" role="status">
+  @if (icon) {
+    <mat-icon class="material-symbols-outlined" aria-hidden="true">{{ icon }}</mat-icon>
+  }
+
+  <strong>{{ title }}</strong>
+
+  @if (description) {
+    <p>{{ description }}</p>
+  }
+</div>

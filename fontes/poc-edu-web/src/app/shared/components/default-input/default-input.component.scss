@@ -1,0 +1,38 @@
+.default-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-bottom: 1px solid var(--poc-border-strong);
+  background: transparent;
+}
+
+.default-input__native {
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--poc-text);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.default-input__native::placeholder {
+  color: var(--poc-text);
+  opacity: 1;
+}
+
+.default-input__native:focus {
+  border: 0;
+  outline: 0;
+}
+
+.default-input--disabled {
+  border-bottom-color: var(--poc-border-strong);
+}
+
+.default-input--disabled .default-input__native,
+.default-input--disabled .default-input__native::placeholder {
+  color: var(--poc-text-soft);
+}

@@ -1,0 +1,58 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  application:
+    name: poc-edu-api
+  datasource:
+    url: jdbc:postgresql://localhost:5433/poc_edu
+    username: poc
+    password: poc
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  ai:
+    # Seleciona qual starter fornece cada tipo de modelo (chat = HF via OpenAI-compat, embedding = local/ONNX)
+    model:
+      embedding: openai
+    # Chat: OpenAI oficial
+    openai:
+      api-key: "${OPENAI_API_KEY:sk-dummy}"
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.2
+    # Embeddings: modelo ONNX local (multilingual-e5-small, 384 dims), sem custo e sem chave
+    embedding:
+      transformer:
+        enabled: true
+        tokenizer:
+          uri: https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/tokenizer.json
+          options:
+            padding: "true"
+            addSpecialTokens: "true"
+        onnx:
+          model-uri: https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/model.onnx
+          model-output-name: last_hidden_state
+        cache:
+          enabled: true
+          directory: ./.onnx-cache
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+
+server:
+  port: 9933
+  tomcat:
+    max-swallow-size: -1

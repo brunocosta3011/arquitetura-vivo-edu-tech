@@ -1,0 +1,12 @@
+<label class="default-input" [class.default-input--disabled]="isDisabled">
+  <input
+    class="default-input__native"
+    [type]="inputType"
+    [value]="value"
+    [placeholder]="placeholder"
+    [disabled]="isDisabled"
+    [attr.aria-label]="ariaLabel || placeholder"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  />
+</label>

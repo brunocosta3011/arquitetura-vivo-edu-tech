@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--poc-border);
+  border-radius: 4px;
+  background: var(--poc-surface);
+  color: var(--poc-text);
+}
+
+:host(.poc-panel--soft) {
+  background: var(--poc-surface-soft);
+}
+
+:host(.poc-panel--alt) {
+  background: var(--poc-surface-alt);
+}
+
+:host(.poc-panel--padding-none) {
+  padding: 0;
+}
+
+:host(.poc-panel--padding-sm) {
+  padding: 14px;
+}
+
+:host(.poc-panel--padding-lg) {
+  padding: 24px;
+}
+
+.poc-panel__header {
+  margin-bottom: 12px;
+}
+
+.poc-panel__header h2 {
+  margin: 0;
+  color: var(--poc-text);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.poc-panel__header p {
+  margin: 8px 0 0;
+  color: var(--poc-text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
